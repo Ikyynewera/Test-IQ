@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test IQ Pro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="stars" id="stars"></div>
+
+  <div class="container page-active" id="homePage">
+    <h1>Test IQ</h1>
+    <button class="menu-btn" onclick="startGame()">Mulai</button>
+    <button class="menu-btn" onclick="openAnimalIQ()">Daftar IQ</button>
+    <button class="menu-btn" onclick="openSupport()">Support</button>
+  </div>
+
+  <div class="container" id="quizPage" style="display:none;">
+    <div class="quiz-header">
+      <button class="back-btn-icon" onclick="exitGame()">←</button>
+      <div class="level-text" id="levelText">Level 1</div>
+      <div style="width:45px;"></div>
+    </div>
+    <div class="question-box">
+      <div id="questionText"></div>
+    </div>
+    <div class="answers" id="answersBox"></div>
+    <div class="hint">Tekan lama jawaban untuk detail.</div>
+    <div class="iq-box" id="iqText">IQ: 0</div>
+  </div>
+
+  <div class="container" id="animalPage" style="display:none;">
+    <div class="quiz-header">
+      <button class="back-btn-icon" onclick="closeAnimalIQ()">←</button>
+      <div class="level-text">Daftar IQ</div>
+      <div style="width:45px;"></div>
+    </div>
+    <div class="tab-container">
+      <button class="tab-btn active" id="tabAnimal" onclick="switchTab('animal')">Hewan</button>
+      <button class="tab-btn" id="tabHuman" onclick="switchTab('human')">Manusia</button>
+    </div>
+    <input type="text" id="searchIQ" class="search-input" placeholder="Cari...">
+    <div class="animal-list" id="iqList"></div>
+  </div>
+
+  <div class="container" id="supportPage" style="display:none;">
+    <div class="quiz-header">
+      <button class="back-btn-icon" onclick="closeSupport()">←</button>
+      <div class="level-text">Support</div>
+      <div style="width:45px;"></div>
+    </div>
+    <div class="question-box" style="text-align:center;">
+      <p>Terima kasih sudah bermain! Support kamu sangat berarti untuk update soal berikutnya.</p>
+    </div>
+    <button class="menu-btn" onclick="donateNow()">Donate via Saweria</button>
+    <button class="menu-btn" onclick="freeSupport()">Support Gratis</button>
+  </div>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal-box">
+      <div class="modal-top">
+        <div class="modal-title">Detail</div>
+        <button class="modal-close" onclick="closeModal()">Tutup</button>
+      </div>
+      <div class="modal-text" id="modalText"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
